@@ -1,31 +1,8 @@
-import argv
+import advent/lib
 import gleam/int
-import gleam/io
 import gleam/list
-import gleam/result
 import gleam/set
 import gleam/string
-import simplifile
-
-pub fn main() -> Nil {
-  case run() {
-    Ok(val) -> io.println(int.to_string(val))
-    Error(e) -> io.println(string.inspect(e))
-  }
-}
-
-type TreeError {
-  ArgError
-  FileError(simplifile.FileError)
-}
-
-fn get_file_config() -> Result(#(String, Bool), TreeError) {
-  case argv.load().arguments {
-    [file_name, "second"] -> Ok(#(file_name, True))
-    [file_name] -> Ok(#(file_name, False))
-    _ -> Error(ArgError)
-  }
-}
 
 fn generate_candidates_tilt(s: Int, w: a, f: fn(Int, Int, a) -> a) {
   int.range(from: 1, to: s + 1, with: w, run: fn(w1, row) {
@@ -79,14 +56,9 @@ fn check_square(
   [top_left, top_right, bottom_left] |> list.all(set.contains(trees, _))
 }
 
-fn run() -> Result(Int, TreeError) {
-  use #(file_name, snd) <- result.try(get_file_config())
-  use file <- result.map(
-    simplifile.read(file_name) |> result.map_error(FileError),
-  )
-
+fn run(input: String, second: Bool) -> Result(Int, lib.AdventError) {
   let FoldState(_, value) =
-    file
+    input
     |> string.split(on: "\n")
     |> list.filter_map(fn(line) {
       case
@@ -110,6 +82,10 @@ fn run() -> Result(Int, TreeError) {
         _ -> Error(Nil)
       }
     })
-    |> list.fold(FoldState(set.new(), 0), square_fold_iter_fact(snd))
-  value
+    |> list.fold(FoldState(set.new(), 0), square_fold_iter_fact(second))
+  Ok(value)
+}
+
+pub fn get_config() -> lib.AdventConfig {
+  #("tree", run)
 }
