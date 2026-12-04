@@ -29,15 +29,14 @@ fn run(file, second) -> Result(Int, lib.AdventError) {
     True -> fn(x) { x |> list.sort(int.compare) |> list.reverse }
     False -> function.identity
   }
-  Ok(
-    file
-    |> string.to_graphemes
-    |> list.filter_map(get_color_index)
-    |> arranger
-    |> list.fold(0, fn(traveled, new_color_index) {
-      traveled + get_delta(traveled, new_color_index)
-    }),
-  )
+  file
+  |> string.to_graphemes
+  |> list.filter_map(get_color_index)
+  |> arranger
+  |> list.fold(0, fn(traveled, new_color_index) {
+    traveled + get_delta(traveled, new_color_index)
+  })
+  |> Ok
 }
 
 pub fn get_config() -> lib.AdventConfig {
