@@ -2,6 +2,7 @@ import advent/lib
 import advent/solutions/barcode
 import advent/solutions/dusty
 import advent/solutions/roygbiv
+import advent/solutions/smoke
 import advent/solutions/tree
 import gleam/dict
 import gleam/int
@@ -36,6 +37,7 @@ pub fn run() -> Result(Int, lib.AdventError) {
       roygbiv.get_config(),
       dusty.get_config(),
       barcode.get_config(),
+      smoke.get_config(),
     ]
     |> dict.from_list
   use config <- result.try(lib.get_advent_config())
