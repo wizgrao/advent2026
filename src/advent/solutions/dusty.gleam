@@ -4,7 +4,7 @@ import gleam/list
 import gleam/result
 import gleam/string
 
-fn run(file, second) -> Result(Int, lib.AdventError) {
+fn run(file, second) -> Result(String, lib.AdventError) {
   file
   |> string.split(on: "\n")
   |> list.filter_map(int.parse)
@@ -27,6 +27,7 @@ fn run(file, second) -> Result(Int, lib.AdventError) {
   |> list.map(fn(a) { a.0 })
   |> list.reduce(int.multiply)
   |> result.replace_error(lib.OtherError("not enough ids"))
+  |> result.map(string.inspect)
 }
 
 pub fn get_config() -> lib.AdventConfig {

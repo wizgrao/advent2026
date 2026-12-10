@@ -2,7 +2,7 @@ import argv
 import simplifile
 
 pub type AdventSolutionRuner =
-  fn(String, Bool) -> Result(Int, AdventError)
+  fn(String, Bool) -> Result(String, AdventError)
 
 pub type AdventConfig =
   #(String, AdventSolutionRuner)

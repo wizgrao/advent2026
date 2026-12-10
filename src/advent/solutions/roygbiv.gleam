@@ -24,7 +24,7 @@ fn get_delta(traveled, to) {
   }
 }
 
-fn run(file, second) -> Result(Int, lib.AdventError) {
+fn run(file, second) -> Result(String, lib.AdventError) {
   let arranger = case second {
     True -> fn(x) { x |> list.sort(int.compare) |> list.reverse }
     False -> function.identity
@@ -36,6 +36,7 @@ fn run(file, second) -> Result(Int, lib.AdventError) {
   |> list.fold(0, fn(traveled, new_color_index) {
     traveled + get_delta(traveled, new_color_index)
   })
+  |> string.inspect
   |> Ok
 }
 

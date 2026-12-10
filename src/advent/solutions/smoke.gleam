@@ -88,7 +88,7 @@ fn parse_button(value: String) -> Result(Button, Nil) {
   }
 }
 
-fn run(file: String, second: Bool) -> Result(Int, lib.AdventError) {
+fn run(file: String, second: Bool) -> Result(String, lib.AdventError) {
   use buttons <- result.map(
     file
     |> string.replace("\n", "")
@@ -108,9 +108,14 @@ fn run(file: String, second: Bool) -> Result(Int, lib.AdventError) {
       |> apply_all(apply_button, buttons)
       |> set.to_list
       |> int.sum
+      |> string.inspect
     }
     True -> {
-      set.from_list([0]) |> fixed_point(buttons) |> set.to_list |> int.sum
+      set.from_list([0])
+      |> fixed_point(buttons)
+      |> set.to_list
+      |> int.sum
+      |> string.inspect
     }
   }
 }

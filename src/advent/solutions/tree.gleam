@@ -56,7 +56,7 @@ fn check_square(
   [top_left, top_right, bottom_left] |> list.all(set.contains(trees, _))
 }
 
-fn run(input: String, second: Bool) -> Result(Int, lib.AdventError) {
+fn run(input: String, second: Bool) -> Result(String, lib.AdventError) {
   let FoldState(_, value) =
     input
     |> string.split(on: "\n")
@@ -83,7 +83,7 @@ fn run(input: String, second: Bool) -> Result(Int, lib.AdventError) {
       }
     })
     |> list.fold(FoldState(set.new(), 0), square_fold_iter_fact(second))
-  Ok(value)
+  value |> string.inspect |> Ok
 }
 
 pub fn get_config() -> lib.AdventConfig {

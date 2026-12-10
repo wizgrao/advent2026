@@ -1,6 +1,8 @@
 import advent/lib
+import advent/solutions/airfield
 import advent/solutions/barcode
 import advent/solutions/dusty
+import advent/solutions/quantum
 import advent/solutions/roygbiv
 import advent/solutions/smoke
 import advent/solutions/tree
@@ -17,7 +19,7 @@ pub fn main() -> Nil {
   io.println("starting")
   let start = timestamp.system_time()
   case run() {
-    Ok(x) -> io.println(int.to_string(x))
+    Ok(x) -> io.println(x)
     Error(lib.ArgError) -> io.println("invalid argument format")
     Error(lib.SolutionNotFound) -> io.println("no solution found")
     Error(lib.FileError(file_error)) ->
@@ -30,7 +32,7 @@ pub fn main() -> Nil {
   io.println("completed in " <> int.to_string(millis) <> "ms")
 }
 
-pub fn run() -> Result(Int, lib.AdventError) {
+pub fn run() -> Result(String, lib.AdventError) {
   let solutions =
     [
       tree.get_config(),
@@ -38,6 +40,8 @@ pub fn run() -> Result(Int, lib.AdventError) {
       dusty.get_config(),
       barcode.get_config(),
       smoke.get_config(),
+      airfield.get_config(),
+      quantum.get_config(),
     ]
     |> dict.from_list
   use config <- result.try(lib.get_advent_config())

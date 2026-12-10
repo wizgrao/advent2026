@@ -43,7 +43,7 @@ fn nonempty(l) {
   }
 }
 
-fn run(file: String, second: Bool) -> Result(Int, lib.AdventError) {
+fn run(file: String, second: Bool) -> Result(String, lib.AdventError) {
   let combine = fn(x) {
     case second {
       True -> [list.flatten(x)]
@@ -57,6 +57,7 @@ fn run(file: String, second: Bool) -> Result(Int, lib.AdventError) {
   |> combine
   |> list.map(find_minimum_instruction_set(_, 1))
   |> int.sum
+  |> string.inspect
   |> Ok
 }
 
