@@ -144,13 +144,10 @@ fn run(file: String, second: Bool) -> Result(String, lib.AdventError) {
   }
   let find_index = store |> get_key(find_label)
 
-  let result_matrix =
-    graph
-    |> list.map(row_to_list(store, _))
-    |> linear.from_list
-    |> linear.reduced_row_echelon_form
-
-  result_matrix
+  graph
+  |> list.map(row_to_list(store, _))
+  |> linear.from_list
+  |> linear.reduced_row_echelon_form
   |> glearray.to_list
   |> list.fold(None, fn(state, row) {
     case state, row |> linear.first_nonzero_index == Some(find_index) {

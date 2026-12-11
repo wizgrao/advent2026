@@ -44,7 +44,7 @@ pub fn empty() -> Array(a) {
   glearray.new()
 }
 
-fn get_unsafe(x: Array(Array(a)), i: Int) -> Array(a) {
+pub fn get_unsafe(x: Array(Array(a)), i: Int) -> Array(a) {
   glearray.get_or_default(x, i, empty())
 }
 

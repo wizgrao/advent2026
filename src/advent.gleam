@@ -2,6 +2,7 @@ import advent/lib
 import advent/solutions/airfield
 import advent/solutions/barcode
 import advent/solutions/dusty
+import advent/solutions/password
 import advent/solutions/quantum
 import advent/solutions/roygbiv
 import advent/solutions/smoke
@@ -42,6 +43,7 @@ pub fn run() -> Result(String, lib.AdventError) {
       smoke.get_config(),
       airfield.get_config(),
       quantum.get_config(),
+      password.get_config(),
     ]
     |> dict.from_list
   use config <- result.try(lib.get_advent_config())
